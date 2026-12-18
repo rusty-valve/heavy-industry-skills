@@ -1,0 +1,179 @@
+{
+  "task": "reach_rim",
+  "checkpoint": "reach_rim_v3_deploy.pt",
+  "checkpoint_infos_skill_id": "reach_rim_v3",
+  "split": "test",
+  "num_poses": 53,
+  "has_real_arrival_bank": true,
+  "self_collisions_enabled": true,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "aggregate_mean_std": {
+    "reach": {
+      "num_episodes": {
+        "mean": 53.0,
+        "std": 0.0,
+        "min": 53.0,
+        "max": 53.0
+      },
+      "horizon_s": {
+        "mean": 3.5,
+        "std": 0.0,
+        "min": 3.5,
+        "max": 3.5
+      },
+      "reach_sr_pct": {
+        "mean": 96.857,
+        "std": 0.886,
+        "min": 96.23,
+        "max": 98.11
+      },
+      "strict_zero_col_zero_jam_reach_sr_pct": {
+        "mean": 94.34,
+        "std": 1.543,
+        "min": 92.45,
+        "max": 96.23
+      },
+      "fall_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "spoke_or_back_jam_pct": {
+        "mean": 2.517,
+        "std": 0.886,
+        "min": 1.89,
+        "max": 3.77
+      },
+      "env_col_gt1_5N_pct": {
+        "mean": 3.143,
+        "std": 0.886,
+        "min": 1.89,
+        "max": 3.77
+      },
+      "peak_env_col_N": {
+        "mean": 174.04,
+        "std": 57.443,
+        "min": 95.35,
+        "max": 230.86
+      },
+      "hand_to_hand_gt3N_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "peak_hand_to_hand_N": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median_lock_rim_dist_mm": {
+        "mean": 2.997,
+        "std": 0.025,
+        "min": 2.97,
+        "max": 3.03
+      },
+      "p95_lock_rim_dist_mm": {
+        "mean": 8.753,
+        "std": 0.229,
+        "min": 8.43,
+        "max": 8.93
+      },
+      "median_end_3_5s_rim_dist_mm": {
+        "mean": 3.51,
+        "std": 0.156,
+        "min": 3.33,
+        "max": 3.71
+      },
+      "median_time_to_grasp_lock_s": {
+        "mean": 1.56,
+        "std": 0.0,
+        "min": 1.56,
+        "max": 1.56
+      },
+      "median_pelvis_drift_cm": {
+        "mean": 7.99,
+        "std": 0.036,
+        "min": 7.94,
+        "max": 8.02
+      },
+      "max_pelvis_drift_cm": {
+        "mean": 14.553,
+        "std": 0.842,
+        "min": 13.46,
+        "max": 15.51
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 101,
+      "reach": {
+        "num_episodes": 53,
+        "horizon_s": 3.5,
+        "reach_sr_pct": 98.11,
+        "strict_zero_col_zero_jam_reach_sr_pct": 96.23,
+        "fall_rate_pct": 0.0,
+        "spoke_or_back_jam_pct": 1.89,
+        "env_col_gt1_5N_pct": 1.89,
+        "peak_env_col_N": 95.35,
+        "hand_to_hand_gt3N_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "median_lock_rim_dist_mm": 3.03,
+        "p95_lock_rim_dist_mm": 8.9,
+        "median_end_3_5s_rim_dist_mm": 3.49,
+        "median_time_to_grasp_lock_s": 1.56,
+        "median_pelvis_drift_cm": 8.01,
+        "max_pelvis_drift_cm": 13.46
+      }
+    },
+    {
+      "seed": 202,
+      "reach": {
+        "num_episodes": 53,
+        "horizon_s": 3.5,
+        "reach_sr_pct": 96.23,
+        "strict_zero_col_zero_jam_reach_sr_pct": 94.34,
+        "fall_rate_pct": 0.0,
+        "spoke_or_back_jam_pct": 1.89,
+        "env_col_gt1_5N_pct": 3.77,
+        "peak_env_col_N": 230.86,
+        "hand_to_hand_gt3N_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "median_lock_rim_dist_mm": 2.99,
+        "p95_lock_rim_dist_mm": 8.43,
+        "median_end_3_5s_rim_dist_mm": 3.33,
+        "median_time_to_grasp_lock_s": 1.56,
+        "median_pelvis_drift_cm": 7.94,
+        "max_pelvis_drift_cm": 14.69
+      }
+    },
+    {
+      "seed": 303,
+      "reach": {
+        "num_episodes": 53,
+        "horizon_s": 3.5,
+        "reach_sr_pct": 96.23,
+        "strict_zero_col_zero_jam_reach_sr_pct": 92.45,
+        "fall_rate_pct": 0.0,
+        "spoke_or_back_jam_pct": 3.77,
+        "env_col_gt1_5N_pct": 3.77,
+        "peak_env_col_N": 195.91,
+        "hand_to_hand_gt3N_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "median_lock_rim_dist_mm": 2.97,
+        "p95_lock_rim_dist_mm": 8.93,
+        "median_end_3_5s_rim_dist_mm": 3.71,
+        "median_time_to_grasp_lock_s": 1.56,
+        "median_pelvis_drift_cm": 8.02,
+        "max_pelvis_drift_cm": 15.51
+      }
+    }
+  ]
+}

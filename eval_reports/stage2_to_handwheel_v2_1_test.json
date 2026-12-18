@@ -1,0 +1,313 @@
+{
+  "task": "stage2_to_handwheel",
+  "stage2_checkpoint": "reach_rim_v3_deploy.pt",
+  "handwheel_checkpoint": "handwheel_dn50_v2_1_deploy.pt",
+  "split": "test",
+  "num_poses": 53,
+  "zero_teleport_handoff": true,
+  "self_collisions_enabled": true,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "aggregate_mean_std": {
+    "2.5turns_1.0x": {
+      "init_open_turns": {
+        "mean": 2.5,
+        "std": 0.0,
+        "min": 2.5,
+        "max": 2.5
+      },
+      "res_scale": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "num_episodes": {
+        "mean": 53.0,
+        "std": 0.0,
+        "min": 53.0,
+        "max": 53.0
+      },
+      "horizon_s": {
+        "mean": 22.0,
+        "std": 0.0,
+        "min": 22.0,
+        "max": 22.0
+      },
+      "stage2_grasp_handoff_SR_pct": {
+        "mean": 79.873,
+        "std": 5.411,
+        "min": 73.58,
+        "max": 86.79
+      },
+      "chained_shutoff_SR_pct": {
+        "mean": 76.1,
+        "std": 4.706,
+        "min": 69.81,
+        "max": 81.13
+      },
+      "strict_zero_col_zero_jam_chained_SR_pct": {
+        "mean": 0.63,
+        "std": 0.891,
+        "min": 0.0,
+        "max": 1.89
+      },
+      "fall_rate_pct": {
+        "mean": 20.127,
+        "std": 5.411,
+        "min": 13.21,
+        "max": 26.42
+      },
+      "spoke_jam_pct": {
+        "mean": 13.837,
+        "std": 0.886,
+        "min": 13.21,
+        "max": 15.09
+      },
+      "gearbox_jam_pct": {
+        "mean": 6.29,
+        "std": 3.205,
+        "min": 1.89,
+        "max": 9.43
+      },
+      "env_col_gt1_5N_pct": {
+        "mean": 57.86,
+        "std": 5.411,
+        "min": 50.94,
+        "max": 64.15
+      },
+      "hand_to_hand_gt3N_pct": {
+        "mean": 88.053,
+        "std": 2.353,
+        "min": 84.91,
+        "max": 90.57
+      },
+      "median_handoff_time_s": {
+        "mean": 1.56,
+        "std": 0.0,
+        "min": 1.56,
+        "max": 1.56
+      },
+      "median_total_shutoff_time_s": {
+        "mean": 7.367,
+        "std": 0.041,
+        "min": 7.32,
+        "max": 7.42
+      },
+      "median_pelvis_drift_cm": {
+        "mean": 18.983,
+        "std": 1.129,
+        "min": 17.84,
+        "max": 20.52
+      }
+    },
+    "10.5turns_1.0x": {
+      "init_open_turns": {
+        "mean": 10.5,
+        "std": 0.0,
+        "min": 10.5,
+        "max": 10.5
+      },
+      "res_scale": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "num_episodes": {
+        "mean": 53.0,
+        "std": 0.0,
+        "min": 53.0,
+        "max": 53.0
+      },
+      "horizon_s": {
+        "mean": 64.0,
+        "std": 0.0,
+        "min": 64.0,
+        "max": 64.0
+      },
+      "stage2_grasp_handoff_SR_pct": {
+        "mean": 75.473,
+        "std": 7.059,
+        "min": 66.04,
+        "max": 83.02
+      },
+      "chained_shutoff_SR_pct": {
+        "mean": 69.81,
+        "std": 4.621,
+        "min": 64.15,
+        "max": 75.47
+      },
+      "strict_zero_col_zero_jam_chained_SR_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fall_rate_pct": {
+        "mean": 24.527,
+        "std": 7.059,
+        "min": 16.98,
+        "max": 33.96
+      },
+      "spoke_jam_pct": {
+        "mean": 25.16,
+        "std": 4.706,
+        "min": 18.87,
+        "max": 30.19
+      },
+      "gearbox_jam_pct": {
+        "mean": 15.723,
+        "std": 3.208,
+        "min": 11.32,
+        "max": 18.87
+      },
+      "env_col_gt1_5N_pct": {
+        "mean": 61.633,
+        "std": 4.445,
+        "min": 58.49,
+        "max": 67.92
+      },
+      "hand_to_hand_gt3N_pct": {
+        "mean": 96.227,
+        "std": 1.539,
+        "min": 94.34,
+        "max": 98.11
+      },
+      "median_handoff_time_s": {
+        "mean": 1.56,
+        "std": 0.0,
+        "min": 1.56,
+        "max": 1.56
+      },
+      "median_total_shutoff_time_s": {
+        "mean": 24.54,
+        "std": 0.128,
+        "min": 24.44,
+        "max": 24.72
+      },
+      "median_pelvis_drift_cm": {
+        "mean": 22.51,
+        "std": 1.29,
+        "min": 21.41,
+        "max": 24.32
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 101,
+      "2.5turns_1.0x": {
+        "init_open_turns": 2.5,
+        "res_scale": 1.0,
+        "num_episodes": 53,
+        "horizon_s": 22.0,
+        "stage2_grasp_handoff_SR_pct": 73.58,
+        "chained_shutoff_SR_pct": 69.81,
+        "strict_zero_col_zero_jam_chained_SR_pct": 0.0,
+        "fall_rate_pct": 26.42,
+        "spoke_jam_pct": 13.21,
+        "gearbox_jam_pct": 9.43,
+        "env_col_gt1_5N_pct": 64.15,
+        "hand_to_hand_gt3N_pct": 90.57,
+        "median_handoff_time_s": 1.56,
+        "median_total_shutoff_time_s": 7.32,
+        "median_pelvis_drift_cm": 20.52
+      },
+      "10.5turns_1.0x": {
+        "init_open_turns": 10.5,
+        "res_scale": 1.0,
+        "num_episodes": 53,
+        "horizon_s": 64.0,
+        "stage2_grasp_handoff_SR_pct": 77.36,
+        "chained_shutoff_SR_pct": 69.81,
+        "strict_zero_col_zero_jam_chained_SR_pct": 0.0,
+        "fall_rate_pct": 22.64,
+        "spoke_jam_pct": 30.19,
+        "gearbox_jam_pct": 11.32,
+        "env_col_gt1_5N_pct": 58.49,
+        "hand_to_hand_gt3N_pct": 96.23,
+        "median_handoff_time_s": 1.56,
+        "median_total_shutoff_time_s": 24.46,
+        "median_pelvis_drift_cm": 21.41
+      }
+    },
+    {
+      "seed": 202,
+      "2.5turns_1.0x": {
+        "init_open_turns": 2.5,
+        "res_scale": 1.0,
+        "num_episodes": 53,
+        "horizon_s": 22.0,
+        "stage2_grasp_handoff_SR_pct": 86.79,
+        "chained_shutoff_SR_pct": 81.13,
+        "strict_zero_col_zero_jam_chained_SR_pct": 0.0,
+        "fall_rate_pct": 13.21,
+        "spoke_jam_pct": 13.21,
+        "gearbox_jam_pct": 1.89,
+        "env_col_gt1_5N_pct": 50.94,
+        "hand_to_hand_gt3N_pct": 88.68,
+        "median_handoff_time_s": 1.56,
+        "median_total_shutoff_time_s": 7.42,
+        "median_pelvis_drift_cm": 17.84
+      },
+      "10.5turns_1.0x": {
+        "init_open_turns": 10.5,
+        "res_scale": 1.0,
+        "num_episodes": 53,
+        "horizon_s": 64.0,
+        "stage2_grasp_handoff_SR_pct": 83.02,
+        "chained_shutoff_SR_pct": 75.47,
+        "strict_zero_col_zero_jam_chained_SR_pct": 0.0,
+        "fall_rate_pct": 16.98,
+        "spoke_jam_pct": 18.87,
+        "gearbox_jam_pct": 16.98,
+        "env_col_gt1_5N_pct": 67.92,
+        "hand_to_hand_gt3N_pct": 98.11,
+        "median_handoff_time_s": 1.56,
+        "median_total_shutoff_time_s": 24.72,
+        "median_pelvis_drift_cm": 21.8
+      }
+    },
+    {
+      "seed": 303,
+      "2.5turns_1.0x": {
+        "init_open_turns": 2.5,
+        "res_scale": 1.0,
+        "num_episodes": 53,
+        "horizon_s": 22.0,
+        "stage2_grasp_handoff_SR_pct": 79.25,
+        "chained_shutoff_SR_pct": 77.36,
+        "strict_zero_col_zero_jam_chained_SR_pct": 1.89,
+        "fall_rate_pct": 20.75,
+        "spoke_jam_pct": 15.09,
+        "gearbox_jam_pct": 7.55,
+        "env_col_gt1_5N_pct": 58.49,
+        "hand_to_hand_gt3N_pct": 84.91,
+        "median_handoff_time_s": 1.56,
+        "median_total_shutoff_time_s": 7.36,
+        "median_pelvis_drift_cm": 18.59
+      },
+      "10.5turns_1.0x": {
+        "init_open_turns": 10.5,
+        "res_scale": 1.0,
+        "num_episodes": 53,
+        "horizon_s": 64.0,
+        "stage2_grasp_handoff_SR_pct": 66.04,
+        "chained_shutoff_SR_pct": 64.15,
+        "strict_zero_col_zero_jam_chained_SR_pct": 0.0,
+        "fall_rate_pct": 33.96,
+        "spoke_jam_pct": 26.42,
+        "gearbox_jam_pct": 18.87,
+        "env_col_gt1_5N_pct": 58.49,
+        "hand_to_hand_gt3N_pct": 94.34,
+        "median_handoff_time_s": 1.56,
+        "median_total_shutoff_time_s": 24.44,
+        "median_pelvis_drift_cm": 24.32
+      }
+    }
+  ]
+}

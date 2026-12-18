@@ -1,0 +1,860 @@
+{
+  "task": "lever_dn25",
+  "checkpoint": "lever_dn25_v3_2_deploy.pt",
+  "checkpoint_infos_skill_id": "lever_dn25_v3_2",
+  "split": "test",
+  "num_poses": 57,
+  "one_per_pose_independent": true,
+  "self_collisions_enabled": true,
+  "ood_xy_m": 0.01,
+  "ood_yaw_deg": 1.5,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "quiet_stand_baseline_Nm": {
+    "waist": 9.9,
+    "leg": 8.98,
+    "arm": 2.86
+  },
+  "aggregate_mean_std": {
+    "14Nm": {
+      "torque_Nm": {
+        "mean": 14.0,
+        "std": 0.0,
+        "min": 14.0,
+        "max": 14.0
+      },
+      "num_episodes": {
+        "mean": 57.0,
+        "std": 0.0,
+        "min": 57.0,
+        "max": 57.0
+      },
+      "success_rate_pct": {
+        "mean": 85.963,
+        "std": 1.433,
+        "min": 84.21,
+        "max": 87.72
+      },
+      "zero_col_success_rate_pct": {
+        "mean": 71.93,
+        "std": 2.866,
+        "min": 68.42,
+        "max": 75.44
+      },
+      "mean_max_valve_deg": {
+        "mean": 82.907,
+        "std": 0.81,
+        "min": 82.09,
+        "max": 84.01
+      },
+      "fall_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median_turn_time_s": {
+        "mean": 1.187,
+        "std": 0.019,
+        "min": 1.16,
+        "max": 1.2
+      },
+      "mean_turn_time_s": {
+        "mean": 1.49,
+        "std": 0.043,
+        "min": 1.43,
+        "max": 1.53
+      },
+      "pct_close_time_ge_2s": {
+        "mean": 10.9,
+        "std": 1.134,
+        "min": 10.0,
+        "max": 12.5
+      },
+      "p95_peak_vel_deg_s": {
+        "mean": 2288.167,
+        "std": 407.87,
+        "min": 1728.4,
+        "max": 2688.6
+      },
+      "median_impact_vel_at_88deg_deg_s": {
+        "mean": 85.8,
+        "std": 4.174,
+        "min": 79.9,
+        "max": 88.9
+      },
+      "p95_hand_net_force_N": {
+        "mean": 241.7,
+        "std": 10.047,
+        "min": 232.6,
+        "max": 255.7
+      },
+      "peak_hand_net_force_N": {
+        "mean": 2157.067,
+        "std": 794.251,
+        "min": 1119.9,
+        "max": 3049.1
+      },
+      "mean_hand_force_jerk_N_per_step": {
+        "mean": 32.967,
+        "std": 1.429,
+        "min": 31.2,
+        "max": 34.7
+      },
+      "median_pocket_gap_mm": {
+        "mean": 6.833,
+        "std": 0.167,
+        "min": 6.6,
+        "max": 6.98
+      },
+      "env_collision_episodes_pct": {
+        "mean": 16.377,
+        "std": 3.305,
+        "min": 14.04,
+        "max": 21.05
+      },
+      "peak_env_collision_N": {
+        "mean": 340.449,
+        "std": 129.9,
+        "min": 231.956,
+        "max": 523.082
+      },
+      "hand_to_hand_col_episodes_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "peak_hand_to_hand_N": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "excess_waist_above_stand_Nm": {
+        "mean": 0.02,
+        "std": 0.42,
+        "min": -0.38,
+        "max": 0.6
+      },
+      "excess_leg_above_stand_Nm": {
+        "mean": 2.553,
+        "std": 0.099,
+        "min": 2.46,
+        "max": 2.69
+      },
+      "turning_mean_arm_Nm": {
+        "mean": 5.41,
+        "std": 0.114,
+        "min": 5.25,
+        "max": 5.51
+      },
+      "mean_pelvis_shift_x_cm": {
+        "mean": 9.767,
+        "std": 0.095,
+        "min": 9.69,
+        "max": 9.9
+      },
+      "mean_waist_yaw_twist_deg": {
+        "mean": 23.867,
+        "std": 0.249,
+        "min": 23.6,
+        "max": 24.2
+      }
+    },
+    "25Nm": {
+      "torque_Nm": {
+        "mean": 25.0,
+        "std": 0.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "num_episodes": {
+        "mean": 57.0,
+        "std": 0.0,
+        "min": 57.0,
+        "max": 57.0
+      },
+      "success_rate_pct": {
+        "mean": 45.027,
+        "std": 3.604,
+        "min": 40.35,
+        "max": 49.12
+      },
+      "zero_col_success_rate_pct": {
+        "mean": 26.9,
+        "std": 2.979,
+        "min": 22.81,
+        "max": 29.82
+      },
+      "mean_max_valve_deg": {
+        "mean": 47.567,
+        "std": 2.747,
+        "min": 43.96,
+        "max": 50.62
+      },
+      "fall_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median_turn_time_s": {
+        "mean": 2.943,
+        "std": 0.118,
+        "min": 2.86,
+        "max": 3.11
+      },
+      "mean_turn_time_s": {
+        "mean": 3.553,
+        "std": 0.144,
+        "min": 3.39,
+        "max": 3.74
+      },
+      "pct_close_time_ge_2s": {
+        "mean": 91.117,
+        "std": 10.144,
+        "min": 76.92,
+        "max": 100.0
+      },
+      "p95_peak_vel_deg_s": {
+        "mean": 1803.867,
+        "std": 47.078,
+        "min": 1737.3,
+        "max": 1838.2
+      },
+      "median_impact_vel_at_88deg_deg_s": {
+        "mean": 65.867,
+        "std": 6.822,
+        "min": 59.4,
+        "max": 75.3
+      },
+      "p95_hand_net_force_N": {
+        "mean": 231.533,
+        "std": 19.121,
+        "min": 204.5,
+        "max": 245.6
+      },
+      "peak_hand_net_force_N": {
+        "mean": 1107.333,
+        "std": 224.727,
+        "min": 820.9,
+        "max": 1369.8
+      },
+      "mean_hand_force_jerk_N_per_step": {
+        "mean": 28.433,
+        "std": 1.223,
+        "min": 27.2,
+        "max": 30.1
+      },
+      "median_pocket_gap_mm": {
+        "mean": 6.993,
+        "std": 0.236,
+        "min": 6.77,
+        "max": 7.32
+      },
+      "env_collision_episodes_pct": {
+        "mean": 25.73,
+        "std": 2.979,
+        "min": 22.81,
+        "max": 29.82
+      },
+      "peak_env_collision_N": {
+        "mean": 311.403,
+        "std": 120.125,
+        "min": 174.243,
+        "max": 466.789
+      },
+      "hand_to_hand_col_episodes_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "peak_hand_to_hand_N": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "excess_waist_above_stand_Nm": {
+        "mean": 2.51,
+        "std": 0.071,
+        "min": 2.41,
+        "max": 2.57
+      },
+      "excess_leg_above_stand_Nm": {
+        "mean": 2.247,
+        "std": 0.069,
+        "min": 2.15,
+        "max": 2.31
+      },
+      "turning_mean_arm_Nm": {
+        "mean": 5.287,
+        "std": 0.101,
+        "min": 5.15,
+        "max": 5.39
+      },
+      "mean_pelvis_shift_x_cm": {
+        "mean": 6.157,
+        "std": 0.306,
+        "min": 5.82,
+        "max": 6.56
+      },
+      "mean_waist_yaw_twist_deg": {
+        "mean": 18.267,
+        "std": 0.33,
+        "min": 17.8,
+        "max": 18.5
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 101,
+      "14Nm": {
+        "torque_Nm": 14.0,
+        "num_episodes": 57,
+        "success_rate_pct": 84.21,
+        "zero_col_success_rate_pct": 68.42,
+        "mean_max_valve_deg": 84.01,
+        "fall_rate_pct": 0.0,
+        "median_turn_time_s": 1.2,
+        "mean_turn_time_s": 1.43,
+        "pct_close_time_ge_2s": 12.5,
+        "p95_peak_vel_deg_s": 2447.5,
+        "median_impact_vel_at_88deg_deg_s": 88.6,
+        "p95_hand_net_force_N": 236.8,
+        "peak_hand_net_force_N": 2302.2,
+        "mean_hand_force_jerk_N_per_step": 34.7,
+        "median_pocket_gap_mm": 6.98,
+        "env_collision_episodes_pct": 21.05,
+        "peak_env_collision_N": 523.082,
+        "worst_env_collision_body": "left_wrist_yaw_link",
+        "hand_to_hand_col_episodes_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "excess_waist_above_stand_Nm": -0.16,
+        "excess_leg_above_stand_Nm": 2.46,
+        "turning_mean_arm_Nm": 5.51,
+        "mean_pelvis_shift_x_cm": 9.9,
+        "mean_waist_yaw_twist_deg": 24.2,
+        "per_joint_peak_and_sat": {
+          "shoulder_pitch": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.445
+          },
+          "shoulder_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.246
+          },
+          "shoulder_yaw": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.14
+          },
+          "elbow": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.169
+          },
+          "wrist_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.055
+          },
+          "wrist_pitch": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 8.16
+          },
+          "wrist_yaw": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 26.689
+          },
+          "waist_yaw": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 88.0,
+            "sat_pct_ge95": 0.118
+          },
+          "waist_rp": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 2.993
+          },
+          "hip_py": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 54.57,
+            "sat_pct_ge95": 0.0
+          },
+          "hip_roll_knee": {
+            "limit_Nm": 139.0,
+            "peak_Nm": 66.3,
+            "sat_pct_ge95": 0.0
+          },
+          "ankle": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 7.708
+          }
+        }
+      },
+      "25Nm": {
+        "torque_Nm": 25.0,
+        "num_episodes": 57,
+        "success_rate_pct": 40.35,
+        "zero_col_success_rate_pct": 22.81,
+        "mean_max_valve_deg": 43.96,
+        "fall_rate_pct": 0.0,
+        "median_turn_time_s": 2.86,
+        "mean_turn_time_s": 3.74,
+        "pct_close_time_ge_2s": 100.0,
+        "p95_peak_vel_deg_s": 1737.3,
+        "median_impact_vel_at_88deg_deg_s": 75.3,
+        "p95_hand_net_force_N": 204.5,
+        "peak_hand_net_force_N": 1131.3,
+        "mean_hand_force_jerk_N_per_step": 27.2,
+        "median_pocket_gap_mm": 7.32,
+        "env_collision_episodes_pct": 29.82,
+        "peak_env_collision_N": 174.243,
+        "worst_env_collision_body": "left_shoulder_yaw_link",
+        "hand_to_hand_col_episodes_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "excess_waist_above_stand_Nm": 2.55,
+        "excess_leg_above_stand_Nm": 2.31,
+        "turning_mean_arm_Nm": 5.15,
+        "mean_pelvis_shift_x_cm": 5.82,
+        "mean_waist_yaw_twist_deg": 17.8,
+        "per_joint_peak_and_sat": {
+          "shoulder_pitch": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.947
+          },
+          "shoulder_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.182
+          },
+          "shoulder_yaw": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.059
+          },
+          "elbow": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.121
+          },
+          "wrist_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.035
+          },
+          "wrist_pitch": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 3.221
+          },
+          "wrist_yaw": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 33.763
+          },
+          "waist_yaw": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 88.0,
+            "sat_pct_ge95": 0.057
+          },
+          "waist_rp": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 8.252
+          },
+          "hip_py": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 58.95,
+            "sat_pct_ge95": 0.0
+          },
+          "hip_roll_knee": {
+            "limit_Nm": 139.0,
+            "peak_Nm": 65.94,
+            "sat_pct_ge95": 0.0
+          },
+          "ankle": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 11.671
+          }
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "14Nm": {
+        "torque_Nm": 14.0,
+        "num_episodes": 57,
+        "success_rate_pct": 87.72,
+        "zero_col_success_rate_pct": 75.44,
+        "mean_max_valve_deg": 82.62,
+        "fall_rate_pct": 0.0,
+        "median_turn_time_s": 1.2,
+        "mean_turn_time_s": 1.51,
+        "pct_close_time_ge_2s": 10.0,
+        "p95_peak_vel_deg_s": 1728.4,
+        "median_impact_vel_at_88deg_deg_s": 79.9,
+        "p95_hand_net_force_N": 232.6,
+        "peak_hand_net_force_N": 1119.9,
+        "mean_hand_force_jerk_N_per_step": 31.2,
+        "median_pocket_gap_mm": 6.92,
+        "env_collision_episodes_pct": 14.04,
+        "peak_env_collision_N": 266.309,
+        "worst_env_collision_body": "left_wrist_yaw_link",
+        "hand_to_hand_col_episodes_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "excess_waist_above_stand_Nm": -0.38,
+        "excess_leg_above_stand_Nm": 2.51,
+        "turning_mean_arm_Nm": 5.47,
+        "mean_pelvis_shift_x_cm": 9.71,
+        "mean_waist_yaw_twist_deg": 23.8,
+        "per_joint_peak_and_sat": {
+          "shoulder_pitch": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.936
+          },
+          "shoulder_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.23
+          },
+          "shoulder_yaw": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.101
+          },
+          "elbow": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.206
+          },
+          "wrist_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.048
+          },
+          "wrist_pitch": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 6.943
+          },
+          "wrist_yaw": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 27.928
+          },
+          "waist_yaw": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 88.0,
+            "sat_pct_ge95": 0.136
+          },
+          "waist_rp": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 3.044
+          },
+          "hip_py": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 51.45,
+            "sat_pct_ge95": 0.0
+          },
+          "hip_roll_knee": {
+            "limit_Nm": 139.0,
+            "peak_Nm": 65.6,
+            "sat_pct_ge95": 0.0
+          },
+          "ankle": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 7.098
+          }
+        }
+      },
+      "25Nm": {
+        "torque_Nm": 25.0,
+        "num_episodes": 57,
+        "success_rate_pct": 49.12,
+        "zero_col_success_rate_pct": 29.82,
+        "mean_max_valve_deg": 50.62,
+        "fall_rate_pct": 0.0,
+        "median_turn_time_s": 3.11,
+        "mean_turn_time_s": 3.39,
+        "pct_close_time_ge_2s": 96.43,
+        "p95_peak_vel_deg_s": 1836.1,
+        "median_impact_vel_at_88deg_deg_s": 62.9,
+        "p95_hand_net_force_N": 244.5,
+        "peak_hand_net_force_N": 1369.8,
+        "mean_hand_force_jerk_N_per_step": 30.1,
+        "median_pocket_gap_mm": 6.77,
+        "env_collision_episodes_pct": 24.56,
+        "peak_env_collision_N": 466.789,
+        "worst_env_collision_body": "left_wrist_yaw_link",
+        "hand_to_hand_col_episodes_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "excess_waist_above_stand_Nm": 2.41,
+        "excess_leg_above_stand_Nm": 2.28,
+        "turning_mean_arm_Nm": 5.39,
+        "mean_pelvis_shift_x_cm": 6.56,
+        "mean_waist_yaw_twist_deg": 18.5,
+        "per_joint_peak_and_sat": {
+          "shoulder_pitch": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.638
+          },
+          "shoulder_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.206
+          },
+          "shoulder_yaw": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.083
+          },
+          "elbow": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.101
+          },
+          "wrist_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.057
+          },
+          "wrist_pitch": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 2.375
+          },
+          "wrist_yaw": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 34.059
+          },
+          "waist_yaw": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 88.0,
+            "sat_pct_ge95": 0.061
+          },
+          "waist_rp": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 8.36
+          },
+          "hip_py": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 56.44,
+            "sat_pct_ge95": 0.0
+          },
+          "hip_roll_knee": {
+            "limit_Nm": 139.0,
+            "peak_Nm": 66.3,
+            "sat_pct_ge95": 0.0
+          },
+          "ankle": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 11.247
+          }
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "14Nm": {
+        "torque_Nm": 14.0,
+        "num_episodes": 57,
+        "success_rate_pct": 85.96,
+        "zero_col_success_rate_pct": 71.93,
+        "mean_max_valve_deg": 82.09,
+        "fall_rate_pct": 0.0,
+        "median_turn_time_s": 1.16,
+        "mean_turn_time_s": 1.53,
+        "pct_close_time_ge_2s": 10.2,
+        "p95_peak_vel_deg_s": 2688.6,
+        "median_impact_vel_at_88deg_deg_s": 88.9,
+        "p95_hand_net_force_N": 255.7,
+        "peak_hand_net_force_N": 3049.1,
+        "mean_hand_force_jerk_N_per_step": 33.0,
+        "median_pocket_gap_mm": 6.6,
+        "env_collision_episodes_pct": 14.04,
+        "peak_env_collision_N": 231.956,
+        "worst_env_collision_body": "left_wrist_yaw_link",
+        "hand_to_hand_col_episodes_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "excess_waist_above_stand_Nm": 0.6,
+        "excess_leg_above_stand_Nm": 2.69,
+        "turning_mean_arm_Nm": 5.25,
+        "mean_pelvis_shift_x_cm": 9.69,
+        "mean_waist_yaw_twist_deg": 23.6,
+        "per_joint_peak_and_sat": {
+          "shoulder_pitch": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.434
+          },
+          "shoulder_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.243
+          },
+          "shoulder_yaw": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.101
+          },
+          "elbow": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.197
+          },
+          "wrist_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.046
+          },
+          "wrist_pitch": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 5.732
+          },
+          "wrist_yaw": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 23.673
+          },
+          "waist_yaw": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 88.0,
+            "sat_pct_ge95": 0.123
+          },
+          "waist_rp": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 3.43
+          },
+          "hip_py": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 68.69,
+            "sat_pct_ge95": 0.0
+          },
+          "hip_roll_knee": {
+            "limit_Nm": 139.0,
+            "peak_Nm": 66.3,
+            "sat_pct_ge95": 0.0
+          },
+          "ankle": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 8.115
+          }
+        }
+      },
+      "25Nm": {
+        "torque_Nm": 25.0,
+        "num_episodes": 57,
+        "success_rate_pct": 45.61,
+        "zero_col_success_rate_pct": 28.07,
+        "mean_max_valve_deg": 48.12,
+        "fall_rate_pct": 0.0,
+        "median_turn_time_s": 2.86,
+        "mean_turn_time_s": 3.53,
+        "pct_close_time_ge_2s": 76.92,
+        "p95_peak_vel_deg_s": 1838.2,
+        "median_impact_vel_at_88deg_deg_s": 59.4,
+        "p95_hand_net_force_N": 245.6,
+        "peak_hand_net_force_N": 820.9,
+        "mean_hand_force_jerk_N_per_step": 28.0,
+        "median_pocket_gap_mm": 6.89,
+        "env_collision_episodes_pct": 22.81,
+        "peak_env_collision_N": 293.176,
+        "worst_env_collision_body": "left_wrist_yaw_link",
+        "hand_to_hand_col_episodes_pct": 0.0,
+        "peak_hand_to_hand_N": 0.0,
+        "excess_waist_above_stand_Nm": 2.57,
+        "excess_leg_above_stand_Nm": 2.15,
+        "turning_mean_arm_Nm": 5.32,
+        "mean_pelvis_shift_x_cm": 6.09,
+        "mean_waist_yaw_twist_deg": 18.5,
+        "per_joint_peak_and_sat": {
+          "shoulder_pitch": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.807
+          },
+          "shoulder_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.202
+          },
+          "shoulder_yaw": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.066
+          },
+          "elbow": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.083
+          },
+          "wrist_roll": {
+            "limit_Nm": 25.0,
+            "peak_Nm": 25.0,
+            "sat_pct_ge95": 0.037
+          },
+          "wrist_pitch": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 2.693
+          },
+          "wrist_yaw": {
+            "limit_Nm": 5.0,
+            "peak_Nm": 5.0,
+            "sat_pct_ge95": 33.581
+          },
+          "waist_yaw": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 88.0,
+            "sat_pct_ge95": 0.061
+          },
+          "waist_rp": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 7.836
+          },
+          "hip_py": {
+            "limit_Nm": 88.0,
+            "peak_Nm": 71.46,
+            "sat_pct_ge95": 0.0
+          },
+          "hip_roll_knee": {
+            "limit_Nm": 139.0,
+            "peak_Nm": 65.52,
+            "sat_pct_ge95": 0.0
+          },
+          "ankle": {
+            "limit_Nm": 35.0,
+            "peak_Nm": 35.0,
+            "sat_pct_ge95": 12.135
+          }
+        }
+      }
+    }
+  ]
+}

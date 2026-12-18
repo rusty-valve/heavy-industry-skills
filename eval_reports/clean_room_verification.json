@@ -1,0 +1,62 @@
+{
+  "clean_room_dir": "/tmp/clean_room_external_user/heavy_industry_skills",
+  "zero_pythonpath_override": true,
+  "bootstrapped_from_pinned_commits": true,
+  "comparisons_vs_3seed_mean": [
+    {
+      "metric": "lever_dn25_14Nm_SR_pct",
+      "ref_3seed_mean": 87.717,
+      "ref_3seed_std": 1.433,
+      "clean_room_run": 85.96,
+      "abs_diff_from_mean": 1.757,
+      "allowed_tol": 3.0,
+      "pass": true
+    },
+    {
+      "metric": "lever_dn25_25Nm_SR_pct",
+      "ref_3seed_mean": 39.183,
+      "ref_3seed_std": 2.191,
+      "clean_room_run": 38.6,
+      "abs_diff_from_mean": 0.583,
+      "allowed_tol": 3.286,
+      "pass": true
+    },
+    {
+      "metric": "reach_rim_v3_strict_SR_pct",
+      "ref_3seed_mean": 94.34,
+      "ref_3seed_std": 1.543,
+      "clean_room_run": 96.23,
+      "abs_diff_from_mean": 1.89,
+      "allowed_tol": 3.0,
+      "pass": true
+    },
+    {
+      "metric": "reach_rim_v3_lock_dist_mm",
+      "ref_3seed_mean": 2.997,
+      "ref_3seed_std": 0.025,
+      "clean_room_run": 3.04,
+      "abs_diff_from_mean": 0.043,
+      "allowed_tol": 3.0,
+      "pass": true
+    },
+    {
+      "metric": "handoff_v2_2_2_5turns_SR_pct",
+      "ref_3seed_mean": 81.76,
+      "ref_3seed_std": 0.891,
+      "clean_room_run": 83.02,
+      "abs_diff_from_mean": 1.26,
+      "allowed_tol": 3.0,
+      "pass": true
+    },
+    {
+      "metric": "handoff_v2_1_2_5turns_SR_pct",
+      "ref_3seed_mean": 76.1,
+      "ref_3seed_std": 4.706,
+      "clean_room_run": 79.25,
+      "abs_diff_from_mean": 3.15,
+      "allowed_tol": 7.059,
+      "pass": true
+    }
+  ],
+  "all_passed": true
+}
