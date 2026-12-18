@@ -1,7 +1,10 @@
 {
   "skill_id": "reach_rim_v3",
-  "title": "Free-Base Standing Reach-to-Rim Bridging Skill (Post-Walk -> DN50 Handwheel Zero-Teleport Handoff)",
+  "skill_name": "ReachGrip-Rim",
+  "skill_name_zh": "抬手抓轮",
+  "title": "Free-Base Standing Reach-to-Rim Pre-Grasp Policy (Post-Walk -> DN50 Handwheel Zero-Teleport Handoff)",
   "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "reproducibility_scope": "Evaluation Reproducible on v1.0.0 frozen code (fine-tuned from an internal pre-release v2 checkpoint)",
   "valve_asset": {
     "package": "bray-7100-dn050-npt-ftg42l",
     "hf_repo": "rusty-valve/valve-models",

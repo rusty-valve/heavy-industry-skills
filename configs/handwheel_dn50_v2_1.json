@@ -1,7 +1,10 @@
 {
   "skill_id": "handwheel_dn50_v2_1",
-  "title": "DN50 42:1 Worm-Gear Handwheel Valve (10.5-Turn Bimanual Alternating Relay, High-Completion)",
+  "skill_name": "WheelClose-DN50-Heavy",
+  "skill_name_zh": "手轮关阀·重载版",
+  "title": "DN50 42:1 Worm-Gear Handwheel Valve (10.5-Turn Bimanual Alternating Relay, Heavy 2.0x Torque Specialist)",
   "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "reproducibility_scope": "Evaluation Reproducible on v1.0.0 frozen code (trained prior to v1.0.0 physics freeze; re-training yields a fresh baseline)",
   "valve_asset": {
     "package": "bray-7100-dn050-npt-ftg42l",
     "hf_repo": "rusty-valve/valve-models",

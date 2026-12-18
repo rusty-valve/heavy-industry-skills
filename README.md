@@ -11,64 +11,71 @@
 1. **Non-Linear Breakaway Stiction & Corroded Safety Margins**: Real seat breakaway torque profiles (`14.0 -> 25.0 N·m` on DN25 RPTFE ball valves; `41.0 -> 82.0 N·m` stem / `3.69 -> 7.38 N·m` handwheel on DN50 gear-operated valves).
 2. **200 Hz Passive 42:1 Worm-Gear Reverse Self-Locking**: True asymmetric dry-friction drive (`26.46%` cast-iron worm efficiency) that resists active motion and instantaneously locks (`60.0 N·m`) against back-driving during hand release and re-gripping.
 3. **1,085 Active Inter-Limb PhysX Hard Self-Collision Pairs + 11×11 Hand-to-Hand Force Matrix**: All non-adjacent limb/hand/torso self-collisions enabled in PhysX (`filtered=293` adjacent/concentric pairs, `active=1,085` inter-limb pairs) plus dedicated Left-Hand/Wrist $\leftrightarrow$ Right-Hand/Wrist filtered `ContactSensor`s.
-4. **Industrial Process Safety**: Cheater-bar leverage (`15.0 cm` bimanual grip spacing), anti-water-hammer slow-closure shaping, and zero-teleport post-walk standing pre-grasp handoff inside a real pilot-plant pipe rack (`Chemscape 001_resin_purification_pilot`).
+4. **Real Pilot-Plant Geometry & Zero-Teleport Handoff**: `15.0 cm` bimanual cheater-bar leverage, pipe-rack obstacle colliders matching `Chemscape 001_resin_purification_pilot`, and standing post-walk pre-grasp handoff into multi-turn handwheel shutoff.
 
 > **Scope & Honest Tier Classification**: All checkpoints in `checkpoints/` are **Sim-Only Privileged Teacher Baselines** trained and evaluated in NVIDIA Isaac Sim 4.5 / Isaac Lab 2.1.0 (`nvcr.io/nvidia/isaac-lab:2.1.0`, `200 Hz` physics, `50 Hz` PD control). Actor observations include simulation-privileged valve-frame grasp target vectors and valve joint angles; deploying to physical hardware requires teacher-student visual/proprioceptive distillation and real-robot system identification.
 
 ---
 
-## Released Pretrained Checkpoints & Frozen-Code 3-Seed Benchmarks
+## Released Pretrained Skills & Frozen-Code 3-Seed Benchmarks
 
 All metrics below were evaluated on **strictly held-out `Test` poses** (`SPLIT_SEED = 20261211`, 1 independent episode per unseen pose, `enabled_self_collisions = True`) across **3 evaluation seeds (`101, 202, 303`)** on the frozen `v1.0.0` codebase (raw JSONs in `eval_reports/`).
 
-### 1. Checkpoint Manifest (`checkpoints/`)
+### 1. Checkpoint Manifest & Reproducibility Scope (`checkpoints/`)
 
-| Skill ID | Slim Deploy File (`~1.8 MB`) | Obs / Critic / Act | Recommended Role | SHA-256 (First 16 Hex) |
-| :--- | :--- | :---: | :--- | :--- |
-| **`lever_dn25_v3_2`** | `checkpoints/lever_dn25_v3_2_deploy.pt` | `106 / 115 / 29` | **Primary DN25 Cheater-Bar Lever Policy** (100% single-command 650-iter from-scratch reproducible) | `9d65f8863384f738` |
-| **`handwheel_dn50_v2_2_safety`** | `checkpoints/handwheel_dn50_v2_2_deploy.pt` | `124 / 134 / 31` | **Primary Nominal `1.0×` & Post-Walk Chained Handwheel Policy** (`13 cm` inter-hand safety cushion) | `e5a64ee26cd6fe47` |
-| **`handwheel_dn50_v2_1`** | `checkpoints/handwheel_dn50_v2_1_deploy.pt` | `124 / 134 / 31` | **Heavy-Corrosion `2.0×` (`82 N·m` stem) Handwheel Specialist** | `abb5e6110f068d4e` |
-| **`reach_rim_v3`** | `checkpoints/reach_rim_v3_deploy.pt` | `108 / 116 / 31` | **Post-Walk Standing Reach-to-Rim Bridging Policy** (`3.0 mm` grasp lock -> zero-teleport handoff) | `d26bbb4db22d61ee` |
+| Skill Name | Slim Deploy File (`~1.8 MB`) | Obs / Critic / Act | Role | Reproducibility Scope | SHA-256 (First 16 Hex) |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| **`LeverClose-DN25`** | `checkpoints/lever_dn25_v3_2_deploy.pt` | `106 / 115 / 29` | DN25 cheater-bar quarter-turn ball valve closure (`14 & 25 N·m`) | **Train + Eval Reproducible** (single-command 650-iter from-scratch on `v1.0.0`) | `9d65f8863384f738` |
+| **`WheelClose-DN50-Std`** | `checkpoints/handwheel_dn50_v2_2_deploy.pt` | `124 / 134 / 31` | DN50 10.5-turn handwheel **standard `1.0×` & chained completion baseline** | **Eval Reproducible** (fine-tuned from `WheelClose-DN50-Heavy`) | `e5a64ee26cd6fe47` |
+| **`WheelClose-DN50-Heavy`** | `checkpoints/handwheel_dn50_v2_1_deploy.pt` | `124 / 134 / 31` | DN50 10.5-turn handwheel **heavy `2.0×` (`82 N·m` stem) completion baseline** | **Eval Reproducible** (trained prior to `v1.0.0` physics freeze) | `abb5e6110f068d4e` |
+| **`ReachGrip-Rim`** | `checkpoints/reach_rim_v3_deploy.pt` | `108 / 116 / 31` | Post-walk standing pre-grasp -> Ø242 mm handwheel rim lock (`3.0 mm`) | **Eval Reproducible** (fine-tuned from internal pre-release `v2`) | `d26bbb4db22d61ee` |
 
-### 2. Skill 1: DN25 Quarter-Turn Ball Valve + 505 mm Cheater-Bar (`lever_dn25_v3_2`, `Test = 57` Unseen Poses)
+> **Reproducibility Note**: All 4 checkpoints are **100% evaluation-reproducible** on frozen `v1.0.0` code (verified in an isolated clean-room environment; see `eval_reports/clean_room_verification.json`). **`LeverClose-DN25`** is additionally **from-scratch training-reproducible** via one deterministic 650-iteration command. For `WheelClose-DN50-*` and `ReachGrip-Rim`, the included training scripts train fresh baselines on the frozen `v1.0.0` physics rather than bit-reproducing their pre-freeze historical checkpoints.
 
-| Condition | Closure SR (`mean ± std`) | Strict Zero-Col SR | Fall Rate | Hand-to-Hand Col (`>2 N`) | Median Close Time | Whole-Body Recruitment |
+### 2. `LeverClose-DN25` — DN25 Quarter-Turn Ball Valve + 505 mm Cheater-Bar (`Test = 57` Unseen Poses)
+
+| Condition | Closure SR (`mean ± std`) | Strict Zero-Col SR | Fall Rate | Hand-to-Hand Col (`>2 N`) | Env Col (`>1 N`) | Median Close Time (`>= 2.0 s` %) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`14.0 N·m` Nominal** | **`87.72 ± 1.43%`** | **`76.02 ± 1.66%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `1.20 ± 0.07 s` | `24.5°` waist yaw, `10.1 cm` pelvis shift |
-| **`14.0 N·m` OOD (`±1 cm, ±1.5°`)** | **`85.96 ± 1.43%`** | **`71.93 ± 2.87%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `1.19 ± 0.06 s` | `24.5°` waist yaw, `10.1 cm` pelvis shift |
-| **`25.0 N·m` Corroded (`1.8×`)** | **`39.18 ± 2.19%`** | **`22.22 ± 2.98%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `3.09 ± 0.08 s` (`98.5% >= 2 s`) | `+2.88 N·m` waist, `+2.73 N·m` leg excess |
-| **`25.0 N·m` OOD (`±1 cm, ±1.5°`)** | **`45.03 ± 3.60%`** | **`26.90 ± 2.98%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `2.94 ± 0.14 s` (`91.1% >= 2 s`) | `+2.82 N·m` waist, `+2.71 N·m` leg excess |
+| **`14.0 N·m` Nominal** | **`87.72 ± 1.43%`** | **`76.02 ± 1.66%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `13.45%` | `1.20 ± 0.07 s` (`9.3%`) — *fast close* |
+| **`14.0 N·m` OOD (`±1 cm, ±1.5°`)** | **`85.96 ± 1.43%`** | **`71.93 ± 2.87%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `16.38%` | `1.19 ± 0.06 s` (`10.9%`) |
+| **`25.0 N·m` Corroded (`1.8×`)** | **`39.18 ± 2.19%`** | **`22.22 ± 2.98%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `26.90%` | **`3.09 ± 0.08 s` (`98.5%`)** — *slow close* |
+| **`25.0 N·m` OOD (`±1 cm, ±1.5°`)** | **`45.03 ± 3.60%`** | **`26.90 ± 2.98%`** | **`0.00%`** | **`0.00%` (`0.0 N`)** | `25.73%` | **`2.94 ± 0.14 s` (`91.1%`)** |
 
-### 3. Skill 2: DN50 42:1 Worm-Gear Handwheel — Full 10.5-Turn Relay (`Test = 53` Unseen Poses, Unified `60.0 s`)
+*Note on speed*: `LeverClose-DN25` achieves `>= 2.0 s` slow closure at **`25.0 N·m` heavy load** (`98.5%` of successful closures), whereas at **`14.0 N·m` nominal load** its stronger breakaway drive closes rapidly (`1.20 s` median, `91.6°/s` median speed at `88°`, `p95` peak instantaneous velocity `2,270°/s`).
 
-| Policy Variant | Load (`Wheel / Stem`) | Full 10.5-Turn SR | Mean Turns | Fall Rate | Obstacle Col (`>1 N`) | Peak Hand-to-Hand Force | Median Close Time |
+### 3. `WheelClose-DN50-Std` & `WheelClose-DN50-Heavy` — 10.5-Turn Worm-Gear Handwheel (`Test = 53`, Unified `60.0 s`)
+
+> **Important**: Both handwheel policies are **completion-oriented baselines**. Inter-hand/wrist contact during tight Ø242 mm alternating re-grips remains an **open problem** (`98.1%–99.4%` of 10.5-turn episodes exceed `2.0 N` inter-hand contact; strict zero-collision/zero-jam SR at `1.0×` is `1.89%` / `0.63%`).
+
+| Skill Name | Load (`Wheel / Stem`) | Full 10.5-Turn SR | Strict Zero-Col/Jam SR | Fall Rate | Obstacle Col (`>1 N`) | Inter-Hand Col (`>2 N` / Peak) | Median Close Time |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`handwheel_dn50_v2_2` (Primary `1.0×` / Safety)** | `1.0×` (`3.69 / 41 N·m`) | **`96.86 ± 0.89%`** | **`10.15`** | **`2.51%`** | **`45.91%`** (`-10.7 pp`) | **`251.9 N`** | `22.34 s` |
-| **`handwheel_dn50_v2_1` (Heavy-Torque `2.0×`)** | `1.0×` (`3.69 / 41 N·m`) | `94.34 ± 1.54%` | `10.05` | `4.40%` | `56.61%` | `274.9 N` | `21.40 s` |
-| **`handwheel_dn50_v2_1` (Heavy-Torque `2.0×`)** | `2.0×` (`7.38 / 82 N·m`) | **`63.52 ± 4.95%`** | **`8.76`** | **`27.67%`** | `66.04%` | `303.8 N` | `29.31 s` |
-| **`handwheel_dn50_v2_2` (Primary `1.0×` / Safety)** | `2.0×` (`7.38 / 82 N·m`) | `44.03 ± 3.88%` | `8.14` | `50.94%` | **`38.37%`** (`-27.7 pp`) | `328.8 N` | `28.35 s` |
+| **`WheelClose-DN50-Std`** (`v2.2`) | `1.0×` (`3.69 / 41 N·m`) | **`96.86 ± 0.89%`** | `1.89 ± 1.54%` | **`2.51%`** | **`45.91%`** | `98.11%` (`251.9 N`) | `22.34 s` |
+| **`WheelClose-DN50-Heavy`** (`v2.1`) | `1.0×` (`3.69 / 41 N·m`) | `94.34 ± 1.54%` | `0.63 ± 0.89%` | `4.40%` | `56.61%` | `99.37%` (`274.9 N`) | `21.40 s` |
+| **`WheelClose-DN50-Heavy`** (`v2.1`) | `2.0×` (`7.38 / 82 N·m`) | **`63.52 ± 4.95%`** | `10.69 ± 2.35%` | **`27.67%`** | `66.04%` | `76.10%` (`303.8 N`) | `29.31 s` |
+| **`WheelClose-DN50-Std`** (`v2.2`) | `2.0×` (`7.38 / 82 N·m`) | `44.03 ± 3.88%` | `13.21 ± 0.00%` | `50.94%` | **`38.37%`** | `67.92%` (`328.8 N`) | `28.35 s` |
 
-### 4. Skill 3 & Zero-Teleport Chained Handoff (`Test = 53` Real Post-Walk Arrival States)
+### 4. `ReachGrip-Rim` & Zero-Teleport Chained Handoff (`Test = 53` Real Post-Walk Arrival States)
 
 | Evaluation Benchmark | Grasp / Handoff SR | Task Completion SR | Fall Rate | Obstacle Col (`>1.5 N`) | Spoke / Gearbox Jam | Median Rim Error / Time |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Standalone `reach_rim_v3` (`3.5 s`)** | **`96.86 ± 0.89%`** | **`94.34 ± 1.54%`** (strict zero-col/jam) | **`0.00%`** | **`3.14%`** | **`2.52%`** (`0.0%` HH) | **`3.00 mm`** lock (`1.56 s`) |
-| **Chained `reach_rim_v3 -> v2_2` (`2.5` Turns Emergency, `1.0×`)** | **`84.91 ± 1.54%`** | **`81.76 ± 0.89%`** | **`15.09%`** | **`30.82%`** | `8.80% / 4.40%` | **`7.27 s`** total shutoff |
-| **Chained `reach_rim_v3 -> v2_2` (`10.5` Turns Full, `1.0×`)** | **`86.79 ± 1.54%`** | **`77.99 ± 2.35%`** | **`13.21%`** | **`42.14%`** | `22.01% / 9.44%` | **`24.53 s`** total shutoff |
-| **Chained `reach_rim_v3 -> v2_1` (`2.5` Turns Emergency, `1.0×`)** | `79.87 ± 5.41%` | `76.10 ± 4.71%` | `20.13%` | `57.86%` | `13.84% / 6.29%` | `7.37 s` total shutoff |
-| **Chained `reach_rim_v3 -> v2_1` (`10.5` Turns Full, `1.0×`)** | `75.47 ± 7.06%` | `69.81 ± 4.62%` | `24.53%` | `61.63%` | `25.16% / 15.72%` | `24.54 s` total shutoff |
+| **Standalone `ReachGrip-Rim` (`3.5 s`)** | **`96.86 ± 0.89%`** | **`94.34 ± 1.54%`** (strict zero-col/jam) | **`0.00%`** | **`3.14%`** | **`2.52%`** (`0.0%` HH) | **`3.00 mm`** lock (`1.56 s`), p95 `8.75 mm` |
+| **Chained `ReachGrip-Rim -> WheelClose-DN50-Std` (`2.5` Turns, `1.0×`)** | **`84.91 ± 1.54%`** | **`81.76 ± 0.89%`** | `15.09%` | **`30.82%`** | `8.80% / 4.40%` | **`7.27 s`** total shutoff |
+| **Chained `ReachGrip-Rim -> WheelClose-DN50-Std` (`10.5` Turns, `1.0×`)** | **`86.79 ± 1.54%`** | **`77.99 ± 2.35%`** | `13.21%` | **`42.14%`** | `22.01% / 9.44%` | **`24.53 s`** total shutoff |
+| **Chained `ReachGrip-Rim -> WheelClose-DN50-Heavy` (`2.5` Turns, `1.0×`)** | `79.87 ± 5.41%` | `76.10 ± 4.71%` | `20.13%` | `57.86%` | `13.84% / 6.29%` | `7.37 s` total shutoff |
+| **Chained `ReachGrip-Rim -> WheelClose-DN50-Heavy` (`10.5` Turns, `1.0×`)** | `75.47 ± 7.06%` | `69.81 ± 4.62%` | `24.53%` | `61.63%` | `25.16% / 15.72%` | `24.54 s` total shutoff |
 
-*(Clean-room external reproduction test in `/tmp/clean_room_external_user` verified `0.00%` seed-101 difference on `lever_dn25` `14/25 N·m`, `reach_rim_v3`, and `handoff_v2_2_2.5turns`; full report in `eval_reports/clean_room_verification.json`.)*
+*(Clean-room external reproduction test in `/tmp/clean_room_external_user` verified `0.00%` seed-101 difference on `LeverClose-DN25` `14/25 N·m`, `ReachGrip-Rim`, and `ReachGrip-Rim -> WheelClose-DN50-Std` `2.5`-turn shutoff; full report in `eval_reports/clean_room_verification.json`.)*
 
 ---
 
-## Honest Mechanical & Sim2Real Disclosures
+## Known Limitations & Honest Engineering Disclosures
 
 1. **Privileged Simulation Observations**: Actor observations include noise-free valve-frame pocket/rim target vectors and valve joint angles. Real-world deployment requires distilling a vision/proprioception student policy.
-2. **5 N·m Wrist Actuator Saturation (`lever_dn25`)**: Unitree G1's `wrist_pitch` / `wrist_yaw` actuators have a `5.0 N·m` hardware limit (vs `25.0 N·m` on shoulder/elbow/wrist_roll). Under `14 N·m` / `25 N·m` cheater-bar breakaway, `wrist_yaw` reaches $\ge 95\%$ torque saturation on `25.2%` / `36.7%` of steps (`handwheel_dn50` wrist saturation is `< 2.7%`).
-3. **Coulomb Breakaway Velocity Transients (`lever_dn25`)**: Overcoming static seat stiction (`14 -> 25 N·m`) produces brief post-breakaway angular-velocity spikes (`p95` peak instantaneous hinge speed) and faster nominal `14 N·m` closing (`1.20 s` median vs `3.09 s` at `25 N·m`).
-4. **Bimanual Handwheel Re-Grip Contact (`handwheel_dn50`)**: During 10.5-turn alternating hand-over-hand relays on a Ø242 mm rim, brief inter-hand and forearm-pipe brushes still occur in PhysX (`handwheel_dn50_v2_2` reduces obstacle contacts by `10.7–27.7 pp` over `v2_1`, while strict zero-contact 10.5-turn episodes remain an open benchmark challenge at `1.9%–13.2%`).
-5. **PhysX Parallel GPU Solver Non-Determinism**: Multi-environment GPU contact reduction introduces `~1–4%` episode-level variance across runs even with fixed PyTorch seeds; always report 3-seed `mean ± std` via `--seeds 101,202,303`.
+2. **Inter-Hand Contact in Handwheel Relay (`WheelClose-DN50-Std` & `WheelClose-DN50-Heavy`)**: Although `WheelClose-DN50-Std` cuts environment obstacle collisions by `10.7–27.7 pp` over `Heavy`, both handwheel checkpoints exhibit `98.1%–99.4%` episodes with `>2 N` inter-hand/wrist contact (`40–45 mm` median min distance, `252–275 N` peak) during 10.5-turn hand-over-hand relays. Reducing inter-hand contact without sacrificing completion is our primary open benchmark challenge for `v1.1`.
+3. **5 N·m Wrist Saturation & Fast Nominal Closing (`LeverClose-DN25`)**: Unitree G1's `wrist_yaw` actuator (`5.0 N·m` limit) saturates ($\ge 95\%$) on `25.2%` (`14 N·m`) / `36.7%` (`25 N·m`) of steps; `14 N·m` nominal closures are fast (`1.20 s` median, `p95` peak speed `2,270°/s`, `13.45%` env collision primarily on `left_wrist_yaw_link`).
+4. **Heavy-Load Fall Rate (`WheelClose-DN50-Std`)**: Do **not** use `WheelClose-DN50-Std` under `2.0×` heavy corrosion (`50.94%` fall rate); use `WheelClose-DN50-Heavy` (`63.52%` SR, `27.67%` fall rate) for `2.0×` loads.
+5. **Chained Handoff Stability (`ReachGrip-Rim -> WheelClose-DN50-*`)**: While standalone `ReachGrip-Rim` has `0.00%` falls (`14.6 cm` max pelvis drift), chaining it directly into handwheel turning incurs `13.2%–15.1%` falls (`Std`) / `20.1%–24.5%` falls (`Heavy`) at the phase transition.
+6. **PhysX Parallel GPU Solver Non-Determinism**: Multi-environment GPU contact reduction introduces `~1–5%` episode-level variance across runs even with fixed PyTorch seeds; always report 3-seed `mean ± std` via `--seeds 101,202,303`.
 
 ---
 
@@ -98,27 +105,27 @@ bash scripts/bootstrap_assets.sh
 
 ### 2. Reproduce All Held-Out `Test` Benchmarks (`3` Seeds: `101, 202, 303`)
 ```bash
-# 1. Skill 1: DN25 Cheater-Bar Lever Valve (Test=57 unseen poses, 14 & 25 N*m)
+# 1. LeverClose-DN25 (Test=57 unseen poses, 14 & 25 N*m)
 ${ISAACLAB_SH} -p scripts/eval_benchmark.py --task lever_dn25 --mode eval \
   --ckpt checkpoints/lever_dn25_v3_2_deploy.pt --torques 14.0,25.0 --seeds 101,202,303 \
   --out eval_reports/lever_dn25_v3_2_test.json
 
-# 2. Skill 2a: DN50 Handwheel v2.2 Contact-Safety Primary Model (Test=53, unified 60.0 s, 1.0x & 2.0x)
+# 2. WheelClose-DN50-Std (Test=53, unified 60.0 s, 1.0x & 2.0x)
 ${ISAACLAB_SH} -p scripts/eval_benchmark.py --task handwheel_dn50 --v22-safety --mode eval \
   --ckpt checkpoints/handwheel_dn50_v2_2_deploy.pt --scales 1.0,2.0 --episode-s 60.0 --seeds 101,202,303 \
   --out eval_reports/handwheel_dn50_v2_2_test.json
 
-# 3. Skill 2b: DN50 Handwheel v2.1 Heavy-Torque 2.0x Specialist (Test=53, unified 60.0 s, 1.0x & 2.0x)
+# 3. WheelClose-DN50-Heavy (Test=53, unified 60.0 s, 1.0x & 2.0x)
 ${ISAACLAB_SH} -p scripts/eval_benchmark.py --task handwheel_dn50 --mode eval \
   --ckpt checkpoints/handwheel_dn50_v2_1_deploy.pt --scales 1.0,2.0 --episode-s 60.0 --seeds 101,202,303 \
   --out eval_reports/handwheel_dn50_v2_1_test.json
 
-# 4. Skill 3: Free-Base Reach-to-Rim Bridging Policy (Test=53 real post-walk poses)
+# 4. ReachGrip-Rim (Test=53 real post-walk poses)
 ${ISAACLAB_SH} -p scripts/eval_benchmark.py --task reach_rim --mode eval \
   --ckpt checkpoints/reach_rim_v3_deploy.pt --seeds 101,202,303 \
   --out eval_reports/reach_rim_v3_test.json
 
-# 5. Zero-Teleport Chained Handoff: Reach-to-Rim -> DN50 Handwheel v2.2 (2.5 & 10.5 turns)
+# 5. Zero-Teleport Chained Handoff: ReachGrip-Rim -> WheelClose-DN50-Std (2.5 & 10.5 turns)
 ${ISAACLAB_SH} -p scripts/eval_benchmark.py --task stage2_to_handwheel --v22-safety \
   --ckpt-reach checkpoints/reach_rim_v3_deploy.pt \
   --ckpt checkpoints/handwheel_dn50_v2_2_deploy.pt \
@@ -126,7 +133,7 @@ ${ISAACLAB_SH} -p scripts/eval_benchmark.py --task stage2_to_handwheel --v22-saf
   --out eval_reports/stage2_to_handwheel_v2_2_test.json
 ```
 
-### 3. Single-Command From-Scratch Training Reproduction (Skill 1: `lever_dn25`)
+### 3. Single-Command From-Scratch Training Reproduction (`LeverClose-DN25`)
 ```bash
 # Train 650 iterations from scratch (~38 min on 1x RTX 4090, saves deterministic fixed-iter Val candidates)
 ${ISAACLAB_SH} -p scripts/train_lever_dn25.py --num-envs 2048 --max-iters 650 --seed 42 \

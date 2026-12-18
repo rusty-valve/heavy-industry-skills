@@ -1,7 +1,10 @@
 {
   "skill_id": "handwheel_dn50_v2_2_safety",
-  "title": "DN50 42:1 Worm-Gear Handwheel Valve (10.5-Turn Bimanual Alternating Relay, Contact-Safety Variant)",
+  "skill_name": "WheelClose-DN50-Std",
+  "skill_name_zh": "手轮关阀·标准版",
+  "title": "DN50 42:1 Worm-Gear Handwheel Valve (10.5-Turn Bimanual Alternating Relay, Standard 1.0x & Chained Baseline)",
   "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "reproducibility_scope": "Evaluation Reproducible on v1.0.0 frozen code (fine-tuned from WheelClose-DN50-Heavy v2.1; inter-hand contact remains an open problem)",
   "valve_asset": {
     "package": "bray-7100-dn050-npt-ftg42l",
     "hf_repo": "rusty-valve/valve-models",

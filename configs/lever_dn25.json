@@ -1,7 +1,10 @@
 {
   "skill_id": "lever_dn25_v3_2",
-  "title": "DN25 Quarter-Turn Ball Valve with 505 mm Cheater-Bar (Anti-Water-Hammer Slow Close)",
+  "skill_name": "LeverClose-DN25",
+  "skill_name_zh": "杠杆关阀",
+  "title": "DN25 Quarter-Turn Ball Valve with 505 mm Cheater-Bar (Whole-Body High-Torque Closure)",
   "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "reproducibility_scope": "Training + Evaluation Reproducible (single-command 650-iter from-scratch on v1.0.0 frozen code)",
   "valve_asset": {
     "package": "bray-7000-dn025-npt-lever",
     "hf_repo": "rusty-valve/valve-models",
