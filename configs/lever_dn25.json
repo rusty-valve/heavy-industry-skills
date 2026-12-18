@@ -1,0 +1,73 @@
+{
+  "skill_id": "lever_dn25_v3_2",
+  "title": "DN25 Quarter-Turn Ball Valve with 505 mm Cheater-Bar (Anti-Water-Hammer Slow Close)",
+  "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "valve_asset": {
+    "package": "bray-7000-dn025-npt-lever",
+    "hf_repo": "rusty-valve/valve-models",
+    "nominal_breakaway_Nm": 14.0,
+    "safety_factor_peak_Nm": 25.0,
+    "stroke_deg": 90.0,
+    "cheater_bar_grip_spacing_cm": 15.0,
+    "r_inner_m": 0.280,
+    "r_outer_m": 0.430
+  },
+  "robot": {
+    "model": "Unitree G1 29-DoF + Dex3-1 Hands (43 total joints, free floating base)",
+    "imu_balance_reflex_200hz": true
+  },
+  "physics": {
+    "simulator": "NVIDIA Isaac Sim 4.5 / Isaac Lab 2.1.0 (nvcr.io/nvidia/isaac-lab:2.1.0)",
+    "physics_dt_s": 0.005,
+    "physics_hz": 200,
+    "decimation": 4,
+    "policy_hz": 50,
+    "self_collisions": {
+      "enabled": true,
+      "filtered_adjacent_and_concentric_pairs": 293,
+      "active_interlimb_pairs": 1085,
+      "hand_to_hand_contact_matrix": "11x11"
+    }
+  },
+  "upstream_pins": {
+    "unitree_ros_commit": "42af0795621533717003885bdcbe1c88266a1ce4",
+    "rusty_valve_models_rev": "07d642a5c5cf4596b4f9a488d8eed89c4a4a7ca4",
+    "chemscape_rev": "190dc8818f9d29f8503130ed97fe18b5e32ecced"
+  },
+  "dataset_split": {
+    "init_bank": "init_banks/grasp_init_bank_A.pt",
+    "total_poses": 285,
+    "split_seed": 20261211,
+    "train_poses": 182,
+    "val_poses": 46,
+    "test_poses": 57
+  },
+  "network": {
+    "framework": "rsl_rl",
+    "class_name": "ActorCritic",
+    "actor_hidden_dims": [512, 256, 128],
+    "critic_hidden_dims": [512, 256, 128],
+    "activation": "elu",
+    "empirical_normalization": true
+  },
+  "observation_space": {
+    "actor_obs_dim": 106,
+    "critic_obs_dim": 115,
+    "privileged_terms_note": "Actor observes exact palm-to-cheater-bar grip pocket vectors and valve hinge angle/velocity in simulation; deploy to hardware via teacher-student vision/proprioception distillation."
+  },
+  "action_space": {
+    "act_dim": 29,
+    "action_scales_29": [
+      0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3,
+      0.45, 0.45, 0.45,
+      0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8,
+      0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8
+    ],
+    "dex3_1_fingers": "Preloaded closed cylindrical grasp within official 1.40 / 2.45 N*m torque limits"
+  },
+  "reproduction": {
+    "train_cmd": "${ISAACLAB_SH} -p scripts/train_lever_dn25.py --num-envs 2048 --max-iters 650 --seed 42 --out-dir runs/lever_dn25_repro",
+    "select_val_cmd": "${ISAACLAB_SH} -p scripts/eval_benchmark.py --task lever_dn25 --mode select_val --ckpt runs/lever_dn25_repro/checkpoints --out runs/lever_dn25_repro",
+    "eval_test_cmd": "${ISAACLAB_SH} -p scripts/eval_benchmark.py --task lever_dn25 --mode eval --ckpt checkpoints/lever_dn25_v3_2_deploy.pt --seeds 101,202,303 --out eval_reports/lever_dn25_test.json"
+  }
+}

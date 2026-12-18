@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rv-heavy-skills"
+version = "1.0.0"
+description = "Rusty Valve Heavy-Industry Humanoid Valve Manipulation Benchmark & Privileged Teacher Policies (Isaac Lab)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rv_heavy_skills*"]

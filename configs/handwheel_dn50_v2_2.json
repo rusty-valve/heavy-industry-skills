@@ -1,0 +1,79 @@
+{
+  "skill_id": "handwheel_dn50_v2_2_safety",
+  "title": "DN50 42:1 Worm-Gear Handwheel Valve (10.5-Turn Bimanual Alternating Relay, Contact-Safety Variant)",
+  "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "valve_asset": {
+    "package": "bray-7100-dn050-npt-ftg42l",
+    "hf_repo": "rusty-valve/valve-models",
+    "gear_ratio": 42.0,
+    "worm_efficiency": 0.26455,
+    "worm_reverse_self_locking_200hz": true,
+    "full_stroke_wheel_turns": 10.5,
+    "full_stroke_ball_deg": 90.0,
+    "handwheel_outer_diameter_mm": 260.0,
+    "effective_rim_diameter_mm": 242.0,
+    "nominal_1x_wheel_breakaway_Nm": 3.69,
+    "nominal_1x_stem_breakaway_Nm": 41.0,
+    "corroded_2x_wheel_breakaway_Nm": 7.38,
+    "corroded_2x_stem_breakaway_Nm": 82.0
+  },
+  "robot": {
+    "model": "Unitree G1 29-DoF + Dex3-1 Hands (43 total joints, free floating base)",
+    "imu_balance_reflex_200hz": true
+  },
+  "physics": {
+    "simulator": "NVIDIA Isaac Sim 4.5 / Isaac Lab 2.1.0 (nvcr.io/nvidia/isaac-lab:2.1.0)",
+    "physics_dt_s": 0.005,
+    "physics_hz": 200,
+    "decimation": 4,
+    "policy_hz": 50,
+    "contact_safety_v22": true,
+    "interhand_clearance_cushion_m": 0.13,
+    "self_collisions": {
+      "enabled": true,
+      "filtered_adjacent_and_concentric_pairs": 293,
+      "active_interlimb_pairs": 1085,
+      "hand_to_hand_contact_matrix": "11x11"
+    }
+  },
+  "upstream_pins": {
+    "unitree_ros_commit": "42af0795621533717003885bdcbe1c88266a1ce4",
+    "rusty_valve_models_rev": "07d642a5c5cf4596b4f9a488d8eed89c4a4a7ca4",
+    "chemscape_rev": "190dc8818f9d29f8503130ed97fe18b5e32ecced"
+  },
+  "dataset_split": {
+    "init_bank": "init_banks/grasp_init_bank_B.pt",
+    "total_poses": 265,
+    "split_seed": 20261211,
+    "train_poses": 170,
+    "val_poses": 42,
+    "test_poses": 53
+  },
+  "network": {
+    "framework": "rsl_rl",
+    "class_name": "ActorCritic",
+    "actor_hidden_dims": [512, 256, 128],
+    "critic_hidden_dims": [512, 256, 128],
+    "activation": "elu",
+    "empirical_normalization": true
+  },
+  "observation_space": {
+    "actor_obs_dim": 124,
+    "critic_obs_dim": 134,
+    "privileged_terms_note": "Identical 124-dim observation contract to handwheel_dn50_v2_1; fine-tuned with 13 cm inter-hand clearance cushion and stronger obstacle/torque-saturation penalties."
+  },
+  "action_space": {
+    "act_dim": 31,
+    "body_ema_alpha": 0.62,
+    "action_scales_29": [
+      0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26,
+      0.36, 0.36, 0.36,
+      0.75, 0.70, 0.70, 0.75, 0.60, 0.40, 0.40,
+      0.75, 0.70, 0.70, 0.75, 0.60, 0.40, 0.40
+    ],
+    "continuous_hand_grips_2": "grip_{r,l} = clamp(0.76 + 0.68 * action[29:31], 0.0, 1.0)"
+  },
+  "reproduction": {
+    "eval_test_cmd": "${ISAACLAB_SH} -p scripts/eval_benchmark.py --task handwheel_dn50 --v22-safety --mode eval --ckpt checkpoints/handwheel_dn50_v2_2_deploy.pt --episode-s 60.0 --seeds 101,202,303 --out eval_reports/handwheel_dn50_v2_2_test.json"
+  }
+}

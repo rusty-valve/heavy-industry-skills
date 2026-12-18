@@ -1,0 +1,65 @@
+{
+  "palm_links": {
+    "right": "right_hand_palm_link",
+    "left": "left_hand_palm_link"
+  },
+  "tuned_hand_colliders": 16,
+  "pocket_R_local_m": [
+    0.062,
+    0.026,
+    0.0
+  ],
+  "pocket_L_local_m": [
+    0.062,
+    -0.026,
+    0.0
+  ],
+  "pocket18_R_local_m": [
+    0.06,
+    0.022,
+    0.0
+  ],
+  "pocket18_L_local_m": [
+    0.06,
+    -0.022,
+    0.0
+  ],
+  "curl_28_angles": {
+    "right_hand_thumb_0_joint": 0.0,
+    "right_hand_thumb_1_joint": -0.1,
+    "right_hand_thumb_2_joint": -1.55,
+    "right_hand_index_0_joint": 1.28,
+    "right_hand_index_1_joint": 1.55,
+    "right_hand_middle_0_joint": 1.28,
+    "right_hand_middle_1_joint": 1.55,
+    "left_hand_thumb_0_joint": 0.0,
+    "left_hand_thumb_1_joint": 0.1,
+    "left_hand_thumb_2_joint": 1.55,
+    "left_hand_index_0_joint": -1.28,
+    "left_hand_index_1_joint": -1.55,
+    "left_hand_middle_0_joint": -1.28,
+    "left_hand_middle_1_joint": -1.55
+  },
+  "curl_18_angles": {
+    "right_hand_thumb_0_joint": 0.0,
+    "right_hand_thumb_1_joint": -0.08,
+    "right_hand_thumb_2_joint": -1.75,
+    "right_hand_index_0_joint": 1.57,
+    "right_hand_index_1_joint": 1.75,
+    "right_hand_middle_0_joint": 1.57,
+    "right_hand_middle_1_joint": 1.75,
+    "left_hand_thumb_0_joint": 0.0,
+    "left_hand_thumb_1_joint": 0.08,
+    "left_hand_thumb_2_joint": 1.75,
+    "left_hand_index_0_joint": -1.57,
+    "left_hand_index_1_joint": -1.75,
+    "left_hand_middle_0_joint": -1.57,
+    "left_hand_middle_1_joint": -1.75
+  },
+  "test1_28mm_1kg_lift_cm": 10.75,
+  "test1_28mm_1kg_max_slip_mm": 0.82,
+  "test1_28mm_dropped": false,
+  "test2_18mm_20N_max_slip_mm": 4.98,
+  "pass_test1": true,
+  "pass_test2": true
+}

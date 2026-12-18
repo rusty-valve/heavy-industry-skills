@@ -1,0 +1,30 @@
+# Fetched external assets & converted USDs (never commit third-party robot URDF/USD/meshes!)
+assets/
+*.usd
+*.usda
+*.usdc
+*.urdf
+*.stl
+*.dae
+*.obj
+
+# Training & evaluation scratch outputs
+runs/
+demos/
+_eval_tmp/
+tb/
+tb_eval/
+*.tfevents*
+*.mp4
+*.raw.mp4
+
+# Full optimizer training checkpoints (only slim deploy checkpoints or HF manifest are distributed)
+checkpoints_train/
+
+# Python / OS
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.DS_Store
+._*

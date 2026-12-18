@@ -1,0 +1,70 @@
+{
+  "skill_id": "reach_rim_v3",
+  "title": "Free-Base Standing Reach-to-Rim Bridging Skill (Post-Walk -> DN50 Handwheel Zero-Teleport Handoff)",
+  "policy_tier": "Sim-Only Privileged Teacher Baseline",
+  "valve_asset": {
+    "package": "bray-7100-dn050-npt-ftg42l",
+    "hf_repo": "rusty-valve/valve-models",
+    "effective_rim_diameter_mm": 242.0,
+    "rim_tube_diameter_mm": 18.0
+  },
+  "robot": {
+    "model": "Unitree G1 29-DoF + Dex3-1 Hands (43 total joints, free floating base)",
+    "imu_balance_reflex_200hz": true
+  },
+  "physics": {
+    "simulator": "NVIDIA Isaac Sim 4.5 / Isaac Lab 2.1.0 (nvcr.io/nvidia/isaac-lab:2.1.0)",
+    "physics_dt_s": 0.005,
+    "physics_hz": 200,
+    "decimation": 4,
+    "policy_hz": 50,
+    "self_collisions": {
+      "enabled": true,
+      "filtered_adjacent_and_concentric_pairs": 293,
+      "active_interlimb_pairs": 1085,
+      "hand_to_hand_contact_matrix": "11x11"
+    }
+  },
+  "upstream_pins": {
+    "unitree_ros_commit": "42af0795621533717003885bdcbe1c88266a1ce4",
+    "rusty_valve_models_rev": "07d642a5c5cf4596b4f9a488d8eed89c4a4a7ca4",
+    "chemscape_rev": "190dc8818f9d29f8503130ed97fe18b5e32ecced"
+  },
+  "dataset_split": {
+    "init_bank": "init_banks/walk_arrival_bank.pt",
+    "reference_grasp_bank": "init_banks/grasp_init_bank_B.pt",
+    "total_poses": 267,
+    "split_seed": 20261211,
+    "train_poses": 171,
+    "val_poses": 43,
+    "test_poses": 53
+  },
+  "network": {
+    "framework": "rsl_rl",
+    "class_name": "ActorCritic",
+    "actor_hidden_dims": [512, 256, 128],
+    "critic_hidden_dims": [512, 256, 128],
+    "activation": "elu",
+    "empirical_normalization": true
+  },
+  "observation_space": {
+    "actor_obs_dim": 108,
+    "critic_obs_dim": 116,
+    "privileged_terms_note": "Residual RL on top of a 75-step (1.50 s) 2-waypoint minimum-jerk pre-grasp arc; observes palm-frame toroidal rim vectors in simulation."
+  },
+  "action_space": {
+    "act_dim": 31,
+    "body_ema_alpha": 0.55,
+    "action_scales_29": [
+      0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22,
+      0.30, 0.30, 0.30,
+      0.35, 0.35, 0.35, 0.38, 0.35, 0.30, 0.30,
+      0.35, 0.35, 0.35, 0.38, 0.35, 0.30, 0.30
+    ],
+    "continuous_hand_grips_2": "grip_{r,l} = clamp(grip_prior + 0.35 * action[29:31], 0.0, 1.0)"
+  },
+  "reproduction": {
+    "eval_test_cmd": "${ISAACLAB_SH} -p scripts/eval_benchmark.py --task reach_rim --mode eval --ckpt checkpoints/reach_rim_v3_deploy.pt --seeds 101,202,303 --out eval_reports/reach_rim_v3_test.json",
+    "eval_chained_handoff_cmd": "${ISAACLAB_SH} -p scripts/eval_benchmark.py --task stage2_to_handwheel --ckpt-reach checkpoints/reach_rim_v3_deploy.pt --ckpt checkpoints/handwheel_dn50_v2_1_deploy.pt --open-turns 2.5,10.5 --scales 1.0 --seeds 101,202,303 --out eval_reports/stage2_to_handwheel_test.json"
+  }
+}
